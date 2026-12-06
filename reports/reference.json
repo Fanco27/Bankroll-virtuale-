@@ -18,5 +18,7 @@
   "log_loss": 1.004984723,
   "paired_matches": 1419,
   "paired_model_brier": 0.601330584,
-  "paired_market_brier": 0.581112812
+  "paired_market_brier": 0.581112812,
+  "paired_model_log_loss": 1.005228916,
+  "paired_market_log_loss": 0.974594328
 }

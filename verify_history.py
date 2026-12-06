@@ -23,6 +23,12 @@ def summarize(report, matches):
     result = {k: report[k] for k in keys}
     result.update(paired_matches=len(model_scores), paired_model_brier=sum(model_scores)/len(model_scores),
                   paired_market_brier=sum(market_scores)/len(market_scores))
+    paired = report['paired_metrics']
+    if (paired['sample_size'], paired['model']['brier'], paired['market']['brier']) != (
+            result['paired_matches'], result['paired_model_brier'], result['paired_market_brier']):
+        raise ValueError('Campione o Brier appaiato incoerente con il registro')
+    result.update(paired_model_log_loss=paired['model']['log_loss'],
+                  paired_market_log_loss=paired['market']['log_loss'])
     return {k: round(v, 9) if isinstance(v, float) else v for k, v in result.items()}
 
 

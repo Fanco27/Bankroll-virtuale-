@@ -113,6 +113,40 @@ class PoissonModel:
         return poisson_probs(min(20., max(.05, lh)), min(20., max(.05, la)))
 
 
+def average(values):
+    return sum(values) / len(values) if values else None
+
+
+def brier_score(probabilities, outcome):
+    return sum((p - (i == outcome)) ** 2 for i, p in enumerate(probabilities))
+
+
+def log_loss(probabilities, outcome):
+    return -math.log(max(probabilities[outcome], 1e-15))
+
+
+def forecast_metrics(forecasts):
+    """Metriche 1/X/2 e calibrazione per esito in dieci intervalli fissi."""
+    calibration = {}
+    for outcome_index, label in enumerate(('1', 'X', '2')):
+        bins = [[] for _ in range(10)]
+        for probabilities, outcome in forecasts:
+            p = probabilities[outcome_index]
+            bins[min(int(p * 10), 9)].append((p, outcome == outcome_index))
+        calibration[label] = [
+            {'lower': index / 10, 'upper': (index + 1) / 10,
+             'count': len(rows),
+             'mean_probability': average([p for p, _ in rows]),
+             'observed_frequency': average([hit for _, hit in rows])}
+            for index, rows in enumerate(bins)
+        ]
+    return {
+        'brier': average([brier_score(p, outcome) for p, outcome in forecasts]),
+        'log_loss': average([log_loss(p, outcome) for p, outcome in forecasts]),
+        'calibration': calibration,
+    }
+
+
 def backtest(matches, min_train=100, initial=1000., stake_fraction=.01, min_edge=.05):
     """Un solo esito per match. Puntate giornaliere fissate prima dei risultati."""
     if min_train < 1 or not math.isfinite(initial) or initial <= 0:
@@ -124,7 +158,7 @@ def backtest(matches, min_train=100, initial=1000., stake_fraction=.01, min_edge
     ordered = sorted(matches, key=lambda m: (m.day, m.home, m.away))
     history, ledger = [], []
     balance, peak, max_dd, turnover = initial, initial, 0., 0.
-    brier, logloss, market_brier = [], [], []
+    brier, logloss, paired = [], [], []
     for day in sorted({m.day for m in ordered}):
         batch = [m for m in ordered if m.day == day]
         if len(history) >= min_train:
@@ -133,12 +167,12 @@ def backtest(matches, min_train=100, initial=1000., stake_fraction=.01, min_edge
             for m in batch:
                 p = model.predict(m.home, m.away)
                 outcome = 0 if m.hg > m.ag else 1 if m.hg == m.ag else 2
-                brier.append(sum((p[i] - (i == outcome)) ** 2 for i in range(3)))
-                logloss.append(-math.log(max(p[outcome], 1e-15)))
+                brier.append(brier_score(p, outcome))
+                logloss.append(log_loss(p, outcome))
                 pick = None
                 if m.odds:
                     mp = market_probabilities(m.odds)
-                    market_brier.append(sum((mp[i] - (i == outcome)) ** 2 for i in range(3)))
+                    paired.append((p, mp, outcome))
                     edges = [p[i] * m.odds[i] - 1 for i in range(3)]
                     best = max(range(3), key=edges.__getitem__)
                     if edges[best] > min_edge:
@@ -161,18 +195,20 @@ def backtest(matches, min_train=100, initial=1000., stake_fraction=.01, min_edge
             peak = max(peak, balance)
             max_dd = max(max_dd, (peak - balance) / peak)
         history.extend(batch)
-    average = lambda xs: sum(xs) / len(xs) if xs else None
+    paired_model = forecast_metrics([(p, outcome) for p, _, outcome in paired])
+    paired_market = forecast_metrics([(mp, outcome) for _, mp, outcome in paired])
     return {'mode': 'VIRTUAL_ONLY', 'model': 'poisson_baseline_v1',
             'status': 'RESEARCH_NOT_VALIDATED', 'input_matches': len(matches),
             'predictions': len(ledger), 'virtual_bets': sum(r['selection'] is not None for r in ledger),
             'initial_virtual_balance': initial, 'final_virtual_balance': balance,
             'virtual_turnover': turnover, 'virtual_roi': (balance-initial)/turnover if turnover else None,
             'max_daily_drawdown': max_dd, 'brier': average(brier), 'log_loss': average(logloss),
-            'market_brier': average(market_brier), 'market_sample_size': len(market_brier),
+            'market_brier': paired_market['brier'], 'market_sample_size': len(paired),
+            'paired_metrics': {'sample_size': len(paired), 'model': paired_model, 'market': paired_market},
             'parameters': {'min_train': min_train, 'stake_fraction': stake_fraction, 'min_edge': min_edge},
             'limitations': ['Quote storiche: timestamp e disponibilita pre-partita non verificati.',
                             'Modello baseline, nessuna prova di redditivita futura.',
-                            'Il Brier mercato usa solo partite con quote: confrontare campioni uguali.'],
+                            'Per confrontare modello e mercato usare le metriche in paired_metrics.'],
             'ledger': ledger}
 
 

@@ -1,4 +1,5 @@
 import csv
+from dataclasses import replace
 from datetime import date, timedelta
 import math
 from pathlib import Path
@@ -58,6 +59,39 @@ class ModelTests(unittest.TestCase):
         self.assertIsNone(result['virtual_roi'])
         self.assertEqual(result['final_virtual_balance'], 1000.)
         self.assertTrue(math.isfinite(result['log_loss']))
+        paired = result['paired_metrics']
+        self.assertEqual(paired['sample_size'], 0)
+        for metrics in (paired['model'], paired['market']):
+            self.assertIsNone(metrics['brier'])
+            self.assertIsNone(metrics['log_loss'])
+            for bins in metrics['calibration'].values():
+                self.assertEqual(len(bins), 10)
+                self.assertTrue(all(b['count'] == 0 and b['mean_probability'] is None
+                                    and b['observed_frequency'] is None for b in bins))
+
+    def test_paired_metrics_only_use_predictions_with_odds(self):
+        data = [replace(m, odds=None) for m in fixture()]
+        data[0] = replace(data[0], odds=(2, 4, 4))
+        data[10] = replace(data[10], odds=(2, 4, 4))
+        report = backtest(data, min_train=10)
+        paired = report['paired_metrics']
+        self.assertEqual(report['predictions'], 30)
+        self.assertEqual(paired['sample_size'], 1)
+        row = report['ledger'][0]
+        outcome = row['outcome']
+        for name, probabilities in (('model', row['probabilities']), ('market', (.5, .25, .25))):
+            metrics = paired[name]
+            self.assertAlmostEqual(metrics['log_loss'], -math.log(probabilities[outcome]))
+            self.assertAlmostEqual(metrics['brier'],
+                                   sum((p - (i == outcome)) ** 2 for i, p in enumerate(probabilities)))
+            for i, label in enumerate(('1', 'X', '2')):
+                bins = metrics['calibration'][label]
+                self.assertEqual(sum(b['count'] for b in bins), 1)
+                occupied = next(b for b in bins if b['count'])
+                self.assertLessEqual(occupied['lower'], probabilities[i])
+                self.assertLess(probabilities[i], occupied['upper'])
+                self.assertAlmostEqual(occupied['mean_probability'], probabilities[i])
+                self.assertEqual(occupied['observed_frequency'], float(i == outcome))
 
     def test_future_does_not_change_earlier_predictions(self):
         data = fixture()
