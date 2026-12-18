@@ -1,0 +1,316 @@
+{
+  "checked_at_utc": "2026-12-18T08:28:26.434927+00:00",
+  "input_sha256": "9c4e218bce7a8a280cbc58d4cb5b4a1f15f876a0a746bc441c10059e220a085c",
+  "sources": [
+    {
+      "url": "https://www.football-data.co.uk/mmz4281/2122/I1.csv",
+      "sha256": "6a9555d5a90e652a883fd2862a52545c06e264016cd770347c067a6d7c993170",
+      "bytes": 171204,
+      "mode": "cached"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/master/2021-22/it.1.json",
+      "sha256": "a3e94b23cac768e4191e99312f4d48471c4000c5c2fe766b0325cee935754061",
+      "bytes": 113576,
+      "mode": "cached"
+    },
+    {
+      "url": "https://www.football-data.co.uk/mmz4281/2223/I1.csv",
+      "sha256": "9960837f37a97ae700f876c87b85a8b7a2f5a5d05a53077830c21b9db8880c45",
+      "bytes": 171573,
+      "mode": "cached"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/master/2022-23/it.1.json",
+      "sha256": "d775fdd375af6998233fbfcd5b33d176cb9d016a981682626c5ce2f95b0c2f88",
+      "bytes": 113460,
+      "mode": "cached"
+    },
+    {
+      "url": "https://www.football-data.co.uk/mmz4281/2324/I1.csv",
+      "sha256": "343a89db026fe4204ebeabd663cdfee8d02a45457828fc1cb63fa630ca170723",
+      "bytes": 167015,
+      "mode": "cached"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/master/2023-24/it.1.json",
+      "sha256": "47734fc8d2ec34c5529ca814c97d1c86ecddc4a2c8095506d9b12f29cb283308",
+      "bytes": 113014,
+      "mode": "cached"
+    },
+    {
+      "url": "https://www.football-data.co.uk/mmz4281/2425/I1.csv",
+      "sha256": "79d87a5b18771e066ac7419b7876bfd9771a68ca117a9712375d6bc9685abee3",
+      "bytes": 191722,
+      "mode": "cached"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/master/2024-25/it.1.json",
+      "sha256": "7d9bb936de3ccaeec54d57371512a58a5eeb21277e7d5f0882911a834d22b659",
+      "bytes": 105098,
+      "mode": "cached"
+    }
+  ],
+  "errors": [],
+  "football_data": {
+    "local_rows": 1520,
+    "source_rows": 1520,
+    "matched_results": 1520,
+    "matched_complete_odds": 1519,
+    "differences": [],
+    "missing_matches": [],
+    "missing_values": [
+      {
+        "match": [
+          "2022-01-10",
+          "Torino",
+          "Fiorentina"
+        ],
+        "field": "B365H",
+        "local": "",
+        "source": ""
+      },
+      {
+        "match": [
+          "2022-01-10",
+          "Torino",
+          "Fiorentina"
+        ],
+        "field": "B365D",
+        "local": "",
+        "source": ""
+      },
+      {
+        "match": [
+          "2022-01-10",
+          "Torino",
+          "Fiorentina"
+        ],
+        "field": "B365A",
+        "local": "",
+        "source": ""
+      }
+    ],
+    "extra_matches": [],
+    "source_duplicates": [],
+    "local_duplicates": []
+  },
+  "openfootball": {
+    "local_rows": 1520,
+    "source_rows": 1520,
+    "matched_results": 1510,
+    "matched_complete_odds": 0,
+    "differences": [],
+    "missing_matches": [],
+    "missing_values": [
+      {
+        "match": [
+          "2025-05-23",
+          "Como",
+          "Inter"
+        ],
+        "field": "FTHG",
+        "local": "0",
+        "source": ""
+      },
+      {
+        "match": [
+          "2025-05-23",
+          "Como",
+          "Inter"
+        ],
+        "field": "FTAG",
+        "local": "2",
+        "source": ""
+      },
+      {
+        "match": [
+          "2025-05-23",
+          "Napoli",
+          "Cagliari"
+        ],
+        "field": "FTHG",
+        "local": "2",
+        "source": ""
+      },
+      {
+        "match": [
+          "2025-05-23",
+          "Napoli",
+          "Cagliari"
+        ],
+        "field": "FTAG",
+        "local": "0",
+        "source": ""
+      },
+      {
+        "match": [
+          "2025-05-24",
+          "Bologna",
+          "Genoa"
+        ],
+        "field": "FTHG",
+        "local": "1",
+        "source": ""
+      },
+      {
+        "match": [
+          "2025-05-24",
+          "Bologna",
+          "Genoa"
+        ],
+        "field": "FTAG",
+        "local": "3",
+        "source": ""
+      },
+      {
+        "match": [
+          "2025-05-24",
+          "Milan",
+          "Monza"
+        ],
+        "field": "FTHG",
+        "local": "2",
+        "source": ""
+      },
+      {
+        "match": [
+          "2025-05-24",
+          "Milan",
+          "Monza"
+        ],
+        "field": "FTAG",
+        "local": "0",
+        "source": ""
+      },
+      {
+        "match": [
+          "2025-05-25",
+          "Atalanta",
+          "Parma"
+        ],
+        "field": "FTHG",
+        "local": "2",
+        "source": ""
+      },
+      {
+        "match": [
+          "2025-05-25",
+          "Atalanta",
+          "Parma"
+        ],
+        "field": "FTAG",
+        "local": "3",
+        "source": ""
+      },
+      {
+        "match": [
+          "2025-05-25",
+          "Empoli",
+          "Verona"
+        ],
+        "field": "FTHG",
+        "local": "1",
+        "source": ""
+      },
+      {
+        "match": [
+          "2025-05-25",
+          "Empoli",
+          "Verona"
+        ],
+        "field": "FTAG",
+        "local": "2",
+        "source": ""
+      },
+      {
+        "match": [
+          "2025-05-25",
+          "Lazio",
+          "Lecce"
+        ],
+        "field": "FTHG",
+        "local": "0",
+        "source": ""
+      },
+      {
+        "match": [
+          "2025-05-25",
+          "Lazio",
+          "Lecce"
+        ],
+        "field": "FTAG",
+        "local": "1",
+        "source": ""
+      },
+      {
+        "match": [
+          "2025-05-25",
+          "Torino",
+          "Roma"
+        ],
+        "field": "FTHG",
+        "local": "0",
+        "source": ""
+      },
+      {
+        "match": [
+          "2025-05-25",
+          "Torino",
+          "Roma"
+        ],
+        "field": "FTAG",
+        "local": "2",
+        "source": ""
+      },
+      {
+        "match": [
+          "2025-05-25",
+          "Udinese",
+          "Fiorentina"
+        ],
+        "field": "FTHG",
+        "local": "2",
+        "source": ""
+      },
+      {
+        "match": [
+          "2025-05-25",
+          "Udinese",
+          "Fiorentina"
+        ],
+        "field": "FTAG",
+        "local": "3",
+        "source": ""
+      },
+      {
+        "match": [
+          "2025-05-25",
+          "Venezia",
+          "Juventus"
+        ],
+        "field": "FTHG",
+        "local": "2",
+        "source": ""
+      },
+      {
+        "match": [
+          "2025-05-25",
+          "Venezia",
+          "Juventus"
+        ],
+        "field": "FTAG",
+        "local": "3",
+        "source": ""
+      }
+    ],
+    "extra_matches": [],
+    "source_duplicates": [],
+    "local_duplicates": []
+  },
+  "limitations": [
+    "Agreement with external archives is not proof of independent upstream sourcing.",
+    "B365H/D/A are pre-closing according to Football-Data notes; exact observation timestamps remain unavailable.",
+    "Missing quotes are not imputed. No input data or model parameters are changed."
+  ]
+}
